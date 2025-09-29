@@ -3,7 +3,6 @@
     "image": "mcr.microsoft.com/devcontainers/python:3.12",
     "postCreateCommand": "scripts/setup",
     "features": {
-        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
         "ghcr.io/dhoeric/features/act:1": {},
         "ghcr.io/jsburckhardt/devcontainer-features/uv:1": {}
     },
@@ -44,5 +43,5 @@
     "runArgs": [
         "--group-add",
         "dialout"
-    ],
+    ]
 }
