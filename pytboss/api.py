@@ -177,7 +177,10 @@ class PitBoss:
 
         :param temp: Target probe temperature.
         """
-        return await self._send_command("set-probe-1-temperature", temp)
+        cmd = "set-probe-1-temperature"
+        if cmd not in self.spec.control_board.commands:
+            raise UnsupportedOperation
+        return await self._send_command(cmd, temp)
 
     async def set_probe_2_temperature(self, temp: int) -> dict:
         """Sets the target temperature for probe 2.
@@ -209,11 +212,17 @@ class PitBoss:
 
     async def turn_primer_motor_on(self) -> dict:
         """Turns the primer motor on."""
-        return await self._send_command("turn-primer-motor-on")
+        cmd = "turn-primer-motor-on"
+        if cmd not in self.spec.control_board.commands:
+            raise UnsupportedOperation
+        return await self._send_command(cmd)
 
     async def turn_primer_motor_off(self) -> dict:
         """Turns the primer motor off."""
-        return await self._send_command("turn-primer-motor-off")
+        cmd = "turn-primer-motor-off"
+        if cmd not in self.spec.control_board.commands:
+            raise UnsupportedOperation
+        return await self._send_command(cmd)
 
     async def get_state(self) -> StateDict:
         """Retrieves the current grill state."""
